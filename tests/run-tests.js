@@ -103,9 +103,9 @@ function dummyEntries(n) {
   assert.strictEqual(t.APP_VARIANT, 'personal');
   assert.strictEqual(t.STORAGE_KEY, 'smart_work_log_personal_v1_state');
   assert.ok(t.SESSION_KEY.includes('personal') && t.SYNC_META_KEY.includes('personal'));
-  assert.strictEqual(t.SUPABASE_CONFIG.url, '', 'cloud URL placeholder must ship empty');
-  assert.strictEqual(t.SUPABASE_CONFIG.anonKey, '', 'cloud key placeholder must ship empty');
-  assert.strictEqual(t.isCloudConfigured(), false, 'ships unconfigured -> local mode');
+  assert.ok(/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(t.SUPABASE_CONFIG.url), 'cloud URL points at this app\'s own Supabase project');
+  assert.ok(t.SUPABASE_CONFIG.anonKey.startsWith('sb_publishable_'), 'only the publishable key ships in the app');
+  assert.strictEqual(t.isCloudConfigured(), true, 'personal app ships cloud-configured');
 
   // Public repo: defaults must carry NO personal data. Real data lives
   // only in the owner's cloud account (imported once from a private seed).
